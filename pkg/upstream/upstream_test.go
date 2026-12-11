@@ -180,7 +180,8 @@ func testUpstream(u Upstream) error {
 				logErr(err)
 				return
 			}
-			ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+			// Must exceed the udp resend interval (1s), or a single lost packet fails the test.
+			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 			defer cancel()
 			r, err := u.ExchangeContext(ctx, queryPayload)
 			if err != nil {
